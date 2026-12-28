@@ -23,7 +23,7 @@ const reportSchema = z.object({
   title: z.string().min(5, "Title required"),
   vulnerability: z.string().min(10, "Description required"),
   severity: z.string().min(1),
-  cvss: z.coerce.number().min(0).max(10).optional(),
+  cvss: z.coerce.number<string | number>().min(0).max(10).optional(),
   stepsToReproduce: z.string().optional(),
   reproducible: z.boolean().default(false),
 });
@@ -55,7 +55,7 @@ export default function BugBountyPage() {
   const { data: stats } = useQuery<any>({ queryKey: ["/api/bounty/stats"] });
   const { data: reports = [], isLoading } = useQuery<BountyReport[]>({ queryKey: ["/api/bounty/reports"] });
 
-  const form = useForm<z.infer<typeof reportSchema>>({
+  const form = useForm<z.input<typeof reportSchema>, unknown, z.output<typeof reportSchema>>({
     resolver: zodResolver(reportSchema),
     defaultValues: { researcherEmail: "", title: "", vulnerability: "", severity: "medium", stepsToReproduce: "", reproducible: false },
   });
@@ -131,7 +131,7 @@ export default function BugBountyPage() {
                 )} />
                 <FormField control={form.control} name="cvss" render={({ field }) => (
                   <FormItem><FormLabel>CVSS Score (0-10)</FormLabel><FormControl>
-                    <Input type="number" step="0.1" data-testid="input-cvss" placeholder="7.5" {...field} />
+                    <Input type="number" step="0.1" data-testid="input-cvss" placeholder="7.5" {...field} value={field.value ?? ""} onChange={e => field.onChange(e.target.value === "" ? undefined : e.target.value)} />
                   </FormControl><FormMessage /></FormItem>
                 )} />
                 <FormField control={form.control} name="vulnerability" render={({ field }) => (

@@ -29,7 +29,7 @@ const trainingSchema = z.object({
 const campaignSchema = z.object({
   name: z.string().min(2, "Campaign name required"),
   templateType: z.string().min(1, "Template required"),
-  targetCount: z.coerce.number().min(1).default(25),
+  targetCount: z.coerce.number<string | number>().min(1).default(25),
 });
 
 const COURSES = [
@@ -68,7 +68,7 @@ export default function SecurityAwarenessPage() {
     defaultValues: { userEmail: "", course: "" },
   });
 
-  const campaignForm = useForm<z.infer<typeof campaignSchema>>({
+  const campaignForm = useForm<z.input<typeof campaignSchema>, unknown, z.output<typeof campaignSchema>>({
     resolver: zodResolver(campaignSchema),
     defaultValues: { name: "", templateType: "credential_harvest", targetCount: 25 },
   });
@@ -294,7 +294,7 @@ export default function SecurityAwarenessPage() {
                     )} />
                     <FormField control={campaignForm.control} name="targetCount" render={({ field }) => (
                       <FormItem><FormLabel>Target Employee Count</FormLabel><FormControl>
-                        <Input type="number" data-testid="input-target-count" {...field} />
+                        <Input type="number" data-testid="input-target-count" {...field} value={field.value ?? ""} />
                       </FormControl><FormMessage /></FormItem>
                     )} />
                     <Button type="submit" className="w-full" disabled={createCampaignMutation.isPending} data-testid="button-submit-campaign">

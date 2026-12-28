@@ -23,7 +23,7 @@ import { FilterBar, useFilterValues, type FilterDefinition } from "@/components/
 
 const formSchema = insertVulnerabilitySchema.extend({
   organizationId: z.string().optional(),
-  cvss: z.number().min(0).max(10).optional().or(z.string().transform(v => v ? parseFloat(v) : undefined)),
+  cvss: z.union([z.number(), z.string().trim().min(1).pipe(z.coerce.number())]).pipe(z.number().min(0).max(10)).optional(),
 });
 
 const statusConfig: Record<string, { label: string; color: string; next?: string }> = {
@@ -87,7 +87,7 @@ export default function VulnerabilitiesPage() {
     });
   }, [teamData]);
 
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<z.input<typeof formSchema>, unknown, z.output<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: { title: "", description: "", severity: "medium", status: "open", source: "manual", cve: "", assignedTo: "", affectedComponent: "", remediationSteps: "" },
   });

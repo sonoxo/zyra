@@ -97,7 +97,7 @@ export default function IncidentsPage() {
     });
   }, [teamData, incidents, assets]);
 
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<z.input<typeof formSchema>, unknown, z.output<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: { title: "", description: "", severity: "medium", status: "triage", assignedTo: "", affectedSystems: [], tags: [] },
   });
