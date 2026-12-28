@@ -16,7 +16,7 @@
     "nvidia:test": "python3 integrations/nvidia-superhub/test.py"
   },
   "dependencies": {
-    "@hookform/resolvers": "^3.10.0",
+    "@hookform/resolvers": "^5.2.0",
     "@jridgewell/trace-mapping": "^0.3.25",
     "@octokit/rest": "^21.1.1",
     "@radix-ui/react-accordion": "^1.2.4",
@@ -56,7 +56,7 @@
     "connect-pg-simple": "^10.0.0",
     "date-fns": "^3.6.0",
     "drizzle-orm": "^0.45.2",
-    "drizzle-zod": "^0.7.0",
+    "drizzle-zod": "^0.8.3",
     "embla-carousel-react": "^8.6.0",
     "express": "^5.0.1",
     "express-rate-limit": "^8.7.0",
@@ -83,9 +83,9 @@
     "tailwindcss-animate": "^1.0.7",
     "vaul": "^1.1.2",
     "wouter": "^3.11.0",
-    "ws": "^8.21.0",
-    "zod": "^3.24.2",
-    "zod-validation-error": "^3.4.0"
+    "ws": "^8.23.3",
+    "zod": "^4.6.7",
+    "zod-validation-error": "^4.0.0"
   },
   "devDependencies": {
     "@replit/vite-plugin-cartographer": "^0.6.1",
@@ -110,15 +110,17 @@
     "tailwindcss": "^4.3.3",
     "tsx": "^4.23.15",
     "typescript": "5.6.3",
-    "vite": "^7.3.7"
+    "vite": "^7.3.8",
+    "postcss-selector-parser": "7.1.8"
   },
   "overrides": {
     "drizzle-kit": {
       "@esbuild-kit/esm-loader": "npm:tsx@^4.20.4"
     },
     "@tailwindcss/typography": {
-      "postcss-selector-parser": "7.1.6"
-    }
+      "postcss-selector-parser": "7.1.8"
+    },
+    "postcss-selector-parser@6": "6.1.6"
   },
   "optionalDependencies": {
     "bufferutil": "^4.0.8"
