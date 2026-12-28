@@ -396,7 +396,7 @@ function AddPipelineForm({ onSuccess, pipeline }: { onSuccess: () => void, pipel
             <FormItem>
               <FormLabel>Repository URL</FormLabel>
               <FormControl>
-                <Input placeholder="https://github.com/org/repo" {...field} data-testid="input-repository-url" />
+                <Input placeholder="https://github.com/org/repo" {...field} value={field.value ?? ""} data-testid="input-repository-url" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -1057,7 +1057,7 @@ function AddAlertRuleForm({ onSuccess, rule }: { onSuccess: () => void, rule?: A
               <FormItem>
                 <FormLabel>Slack Channel</FormLabel>
                 <FormControl>
-                  <Input placeholder="#security-alerts" {...field} data-testid="input-slack-channel" />
+                  <Input placeholder="#security-alerts" {...field} value={field.value ?? ""} data-testid="input-slack-channel" />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -1073,7 +1073,7 @@ function AddAlertRuleForm({ onSuccess, rule }: { onSuccess: () => void, rule?: A
               <FormItem>
                 <FormLabel>Webhook URL</FormLabel>
                 <FormControl>
-                  <Input placeholder="https://api.company.com/webhook" {...field} data-testid="input-webhook-url" />
+                  <Input placeholder="https://api.company.com/webhook" {...field} value={field.value ?? ""} data-testid="input-webhook-url" />
                 </FormControl>
                 <FormMessage />
               </FormItem>

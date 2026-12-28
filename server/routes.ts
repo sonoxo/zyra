@@ -81,7 +81,7 @@ const pipelineUpdateSchema = z.object({
   name: z.string().min(1).max(200).optional(),
   provider: z.enum(["github", "gitlab", "bitbucket", "azure"]).optional(),
   status: z.enum(["active", "inactive", "error"]).optional(),
-  config: z.record(z.unknown()).optional(),
+  config: z.record(z.string(), z.unknown()).optional(),
 }).strict();
 
 const sbomUpdateSchema = z.object({
@@ -3196,7 +3196,7 @@ async function registerMetricsRoutes(app: Express) {
   const savedViewSchema = z.object({
     name: z.string().min(1).max(100),
     page: z.string().min(1).max(50),
-    filters: z.record(z.string()).default({}),
+    filters: z.record(z.string(), z.string()).default({}),
   });
 
   app.get("/api/saved-views", requireAuth, async (req: Request, res: Response) => {

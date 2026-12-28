@@ -173,7 +173,7 @@ export const BASELINE_SCENARIOS: BaselineScenario[] = [
 const observationSchema = z.object({
   source: z.string().min(1).max(200),
   observedAt: z.string().datetime(),
-  fields: z.record(z.string()),
+  fields: z.record(z.string(), z.string()),
 });
 
 const evaluateSchema = z
