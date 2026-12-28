@@ -10,5 +10,7 @@ Object.assign(p.dependencies, {
   "ws": "^8.23.3"
 });
 p.devDependencies.vite = "^7.3.8";
-delete p.overrides["@tailwindcss/typography"]; // remove the vulnerable forced version
+p.devDependencies["postcss-selector-parser"] = "7.1.8";
+p.overrides["@tailwindcss/typography"] = {"postcss-selector-parser": "7.1.8"};
+p.overrides["postcss-selector-parser@6"] = "6.1.6";
 fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n");

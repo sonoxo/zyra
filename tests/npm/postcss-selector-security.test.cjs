@@ -5,7 +5,7 @@ const parserPackage = require('postcss-selector-parser/package.json');
 const parser = require('postcss-selector-parser');
 
 test('postcss selector parser is pinned to the patched floor', () => {
-  assert.equal(parserPackage.version, '7.1.6');
+  assert.equal(parserPackage.version, '7.1.8');
 });
 
 test('typography-style selectors remain compatible with patched parser', () => {
